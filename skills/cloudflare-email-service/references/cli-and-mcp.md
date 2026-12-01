@@ -72,15 +72,19 @@ async () => {
 ```
 
 Then use `execute` to call them — for example, checking sending limits or sending an email:
+For user-token sessions with access to multiple accounts, pass the intended `account_id` alongside `code` in each `execute` tool call. Account tokens with the required Account Resources: Read permission, and user-token sessions authorized for exactly one account, can use automatic account resolution.
 
 ```javascript
 // execute tool — check sending quota
-async () => {
-  return cloudflare.request({
-    method: "GET",
-    path: `/accounts/${accountId}/email/sending/limits`
-  });
-}
+execute({
+  code: `async () => {
+    return cloudflare.request({
+      method: "GET",
+      path: \`/accounts/\${accountId}/email/sending/limits\`
+    });
+  }`,
+  account_id: "your-account-id",
+});
 
 // execute tool — send an email
 async () => {
