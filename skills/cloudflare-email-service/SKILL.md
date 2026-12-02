@@ -35,7 +35,8 @@ Start here. Find your situation, then follow the link for full details.
 | I want to... | Path | Reference |
 |--------------|------|-----------|
 | **Send emails from a Cloudflare Worker** | Workers binding (no API keys needed) | [sending.md](references/sending.md) |
-| **Send emails from an AI agent built with [Cloudflare Agents SDK](https://developers.cloudflare.com/agents/index.md)** | `onEmail()` + `replyToEmail()` in Agent class | [sending.md](references/sending.md) |
+| **Send a new email from a [Cloudflare Agents SDK](https://developers.cloudflare.com/agents/index.md) agent** | `sendEmail()` with a `send_email` binding | [Sending outbound email](https://developers.cloudflare.com/agents/examples/email-agent/index.md#sending-outbound-email) |
+| **Reply to an incoming email in an Agent** | `onEmail()` + `replyToEmail()` | [Replying to emails](https://developers.cloudflare.com/agents/examples/email-agent/index.md#replying-to-emails) |
 | **Send emails from an external app or agent** (Node.js, Go, Python, etc.) | REST API with Bearer token | [rest-api.md](references/rest-api.md) |
 | **Send emails from a coding agent** (Claude Code, Cursor, Copilot, etc.) | MCP tools, wrangler CLI, or REST API | [cli-and-mcp.md](references/cli-and-mcp.md) |
 | **Receive and process incoming emails** (Email Routing) | Workers `email()` handler | [routing.md](references/routing.md) |
