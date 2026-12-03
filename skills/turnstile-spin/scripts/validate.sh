@@ -5,6 +5,9 @@
 set +x
 set -euo pipefail
 
+# Remove any inherited value and export flag before running child processes.
+unset WIDGET_SECRET
+
 usage() {
   echo "Usage: printf '%s' \"\$TURNSTILE_SECRET\" | $0 --sitekey <sitekey> --account-id <account-id> --expected-domains '<json-array>'" >&2
   exit 2
