@@ -55,7 +55,7 @@ Prefer the binding for Workers; use REST for external apps or when explicitly re
 | Reading `message.raw` twice in email handler | The raw stream is single-use — second read returns empty | Buffer first: `const raw = await new Response(message.raw).arrayBuffer()` |
 | Missing `text` field (HTML only) | Some email clients only show plain text; also helps spam scores | Always include both `html` and `text` versions |
 | Using email for marketing/bulk sends | Email Service is for transactional email only | Use a dedicated marketing email platform for newsletters and campaigns |
-| Forwarding to unverified destinations | `message.forward()` only works with verified addresses | Run `wrangler email routing addresses create user@gmail.com` or add in Dashboard |
+| Forwarding to unverified destinations | `message.forward()` only works with verified addresses | [Add and verify the destination](references/routing.md#forward), or reuse an address already verified on the account |
 | Testing with fake addresses | Bounces from non-existent addresses hurt sender reputation | Use real addresses you control during development |
 | Hardcoding API tokens in source code | Tokens in code get committed and leaked | Use environment variables or Cloudflare secrets |
 | Ignoring the `from` domain requirement | The `from` address must use a domain onboarded to Email Service | Verify the domain first, then send from `anything@that-domain.com` |
