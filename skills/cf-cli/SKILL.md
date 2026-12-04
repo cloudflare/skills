@@ -69,7 +69,7 @@ cf <command> --help                   # arguments and options (e.g. cf deploy --
 
 - **Preview first.** `--dry-run` prints the request as JSON without sending it, and needs no credentials.
 - **Aborted deletes still exit 0.** In a non-interactive session, a destructive command without `--force` prints `Aborted.` to standard error and exits `0` — a zero exit does not mean the resource was deleted.
-- **Review `--force` before allowing it.** On some commands `--force` is also an API parameter (for example, `cf workers delete --force` also deletes a Worker that other Workers reference).
+- **Review `--force` before allowing it.** `--force` skips the confirmation prompt. A destructive API option can be a separate flag, so check `cf <command> --help`: for example, `cf workers delete --delete-with-references` deletes a Worker that other Workers still reference, which `cf workers delete --force` alone does not request.
 - **`--local` is limited.** It works for KV keys, D1 databases (`cf d1 raw`, `cf d1 migrations list|apply`), and R2 objects; other commands (including `cf d1 query`) return an error instead of calling the API.
 
 ## Choose the CLI for this project
