@@ -115,7 +115,7 @@ The user pasted the prompt. You are in a multi-step dialog. Detect what you can,
      return res.status(403).send('forbidden');  // adapt to your framework
    }
    if (
-     !result.success ||
+     result.success !== true ||
      result.action !== expectedAction ||
      !expectedHostnames.has(result.hostname)
    ) {
