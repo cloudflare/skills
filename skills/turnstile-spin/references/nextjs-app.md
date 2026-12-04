@@ -42,11 +42,13 @@ export default function SignupPage() {
 
 	async function handleSubmit(e: FormEvent<HTMLFormElement>) {
 		e.preventDefault();
+		// Keep the form's existing payload and add the token to it.
+		const email = new FormData(e.currentTarget).get("email");
 		try {
 			const res = await fetch("/api/signup", {
 				method: "POST",
 				headers: { "Content-Type": "application/json" },
-				body: JSON.stringify({ token }),
+				body: JSON.stringify({ email, token }),
 			});
 			const data = await res.json();
 			if (!res.ok || data.ok !== true) throw new Error("Submission failed");
@@ -93,7 +95,7 @@ const expectedHostnames = new Set(
 );
 
 export async function POST(req: Request) {
-	const { token } = await req.json();
+	const { email, token } = await req.json();
 	const remoteip = req.headers.get("x-forwarded-for") ?? undefined;
 
 	if (expectedHostnames.size === 0) {
@@ -119,7 +121,7 @@ export async function POST(req: Request) {
 		return new Response("forbidden", { status: 403 });
 	}
 
-	// existing signup logic runs here
+	// existing signup logic runs here, unchanged, using `email`
 	return Response.json({ ok: true });
 }
 ```
