@@ -1,11 +1,11 @@
 ---
 name: cf-cli
-description: Cloudflare's official cf CLI (beta) for the public Cloudflare API and Workers projects. Use for finding and running Cloudflare commands from the terminal — sign-in and profiles, cf cli search, cf schema, cf deploy/dev/build, resource commands for DNS, zones, D1, KV, and R2 — and for choosing between cf and Wrangler in a project.
+description: Cloudflare's official cf CLI (1.0, generally available) — the recommended default CLI for all new and existing Cloudflare projects. Use for finding and running Cloudflare commands from the terminal — sign-in and profiles, cf cli search, cf schema, cf docs search, cf init/dev/build/deploy, migrating Wrangler projects with cf migrate, resource commands for DNS, zones, D1, KV, and R2 — and for choosing between cf and Wrangler in a project.
 ---
 
 # Cloudflare CLI (`cf`)
 
-`cf` is Cloudflare's command-line interface for the public Cloudflare API (2,900+ commands, most generated from API schemas) and for Workers projects. It is in beta: commands, configuration, and Build Output can change before the stable release.
+Cloudflare CLI (`cf`) 1.0 is generally available and is the recommended default CLI for all Cloudflare projects, both new and existing. It covers the public Cloudflare API (2,900+ commands generated directly from the API schema) and Workers projects with typed `cloudflare.config.ts`, Vite 8 / Rolldown (via `@cloudflare/vite-plugin` 2.0), and Build Output v1.
 
 **Prefer retrieval over pre-trained knowledge.** Describe the task to `cf cli search`, inspect the match with `cf schema` or `--help`, and preview with `--dry-run` before running a command you have not verified.
 
@@ -31,12 +31,13 @@ Docs index: https://developers.cloudflare.com/cf/llms.txt
 ## FIRST: check installation and sign in
 
 ```bash
-npm install --global cf   # installs two equivalent commands: `cf` and `cloudflare`
+npm install --global cf@latest   # installs two equivalent commands: `cf` and `cloudflare`
 cf --version
 cf auth whoami
 ```
 
-- Requires Node.js 22.18 or later. Bun is not supported.
+- Requires the latest versions of the Node.js LTS releases or the latest active release of Node.js. Bun is not supported.
+- If `cf` is already installed, update it in place with `cf self-update`.
 - If another tool named `cf` is on your `PATH`, use `cloudflare` instead — the package installs both commands.
 - `cf auth login` prints a link and a one-time code, then opens the browser. On a remote machine, over SSH, or in a container, add `--no-browser` so `cf` only prints the link; approve it from another device. Add `--force` to sign in again.
 - `cf` keeps its own credentials and does not reuse a Wrangler login.
@@ -54,6 +55,7 @@ Wrangler configuration file.
 ```bash
 cf cli search "create a DNS record"   # local, no credentials; quote the whole task; up to 5 JSON matches
 cf schema d1 create                   # API request shape: method, path, params, body fields
+cf docs search "proxy a DNS record"   # search live Cloudflare docs (no login required)
 cf <command> --help                   # arguments and options (e.g. cf deploy --help)
 ```
 
@@ -68,28 +70,26 @@ cf <command> --help                   # arguments and options (e.g. cf deploy --
 ## Run commands safely
 
 - **Preview first.** `--dry-run` prints the request as JSON without sending it, and needs no credentials.
-- **Aborted deletes still exit 0.** In a non-interactive session, a destructive command without `--force` prints `Aborted.` to standard error and exits `0` — a zero exit does not mean the resource was deleted.
-- **Review `--force` before allowing it.** On some commands `--force` is also an API parameter (for example, `cf workers delete --force` also deletes a Worker that other Workers reference).
+- **Check for aborted deletes.** In a non-interactive session, a destructive command without `--force` prints `Aborted.` to standard error, makes no change, and exits with status `1`.
+- **Review Worker delete flags.** For `cf workers delete`, `--force` only skips the confirmation prompt; `--delete-with-references` allows deleting a Worker that other Workers still reference. Pass `--delete-containers --force` non-interactively to also remove owned Container applications.
 - **`--local` is limited.** It works for KV keys, D1 databases (`cf d1 raw`, `cf d1 migrations list|apply`), and R2 objects; other commands (including `cf d1 query`) return an error instead of calling the API.
 
 ## Choose the CLI for this project
 
-- `cloudflare.config.ts` exists: use `cf`.
-- `wrangler.jsonc`, `wrangler.json`, or `wrangler.toml` exists, and no `cloudflare.config.ts`: keep Wrangler for `dev`, `build`, and `deploy`. Do not run `cf dev`, `cf build`, or `cf deploy` there — they can generate a new configuration that ignores the Wrangler file, or fail. `cf` resource commands (DNS, zones, storage) are fine alongside it. Run `cf migrate` only when the user asks, and follow [Migrate a Wrangler project](https://developers.cloudflare.com/cf/wrangler/migrate/index.md): preview with `cf migrate --dry-run`, run `cf migrate`, then resolve the `TODO(@cloudflare)` comments in the generated `cloudflare.config.ts`.
-- Neither exists: use `cf`, as [Use cf with coding agents](https://developers.cloudflare.com/cf/agents/index.md) recommends. Do not install Wrangler or create a Wrangler configuration file.
+`cf` 1.0 is the recommended default CLI for all new and existing Cloudflare projects:
 
-Product documentation often shows only Wrangler commands and `wrangler.jsonc` configuration. In a `cf` project, treat those as tasks to translate, not commands to run, and do not add a Wrangler configuration file. Use one CLI per project; the only exceptions are the commands under [Commands `cf` does not support yet](#commands-cf-does-not-support-yet). For Wrangler equivalents, use the [Wrangler to cf reference](https://developers.cloudflare.com/cf/wrangler/reference/index.md) or `cf cli search`. Do not translate Wrangler commands from memory. For the full comparison, refer to [`cf` for Wrangler users](https://developers.cloudflare.com/cf/wrangler/index.md).
+- **New project or no Cloudflare configuration:** use `cf`. Do not install Wrangler or create a Wrangler configuration file. For new Workers, use [`cf init`](https://developers.cloudflare.com/cf/get-started/first-worker/index.md) (scaffolds with [Vite+](https://developers.cloudflare.com/workers/vite-plugin/vite-plus/index.md) and `@cloudflare/vite-plugin` 2.0) and `cf dev`, `cf build`, and `cf deploy`. In an existing app without Cloudflare configuration, `cf init .` detects supported frameworks and configures them.
+- **`cloudflare.config.ts` exists:** use `cf`.
+- **Existing project with `wrangler.jsonc`, `wrangler.json`, or `wrangler.toml` (and no `cloudflare.config.ts`):** advise the user to attempt migrating to `cf` 1.0 with `cf migrate` for a better experience — typed `cloudflare.config.ts` with inferred binding types, one CLI for the entire Cloudflare platform, Vite + Rolldown builds (while keeping Wrangler's `esbuild` bundler if the project does not use Vite), and Build Output v1 (`--prebuilt`) for faster CI. Run `cf migrate` only with the user's approval. Until migrated, keep Wrangler for `dev`, `build`, and `deploy` (`cf init .`, `cf dev`, `cf build`, and `cf deploy` stop without modifying files in non-interactive sessions when an unmigrated Wrangler configuration file is present); `cf` resource commands (DNS, zones, storage) work alongside Wrangler.
 
-For new Workers, use [`cf init`](https://developers.cloudflare.com/cf/get-started/first-worker/index.md) and [Vite+](https://viteplus.dev) for checks, formatting, and tests. Keep `cf dev`, `cf build`, and `cf deploy` for development, builds, and deployment.
+To migrate an existing Wrangler project once the user approves, follow [Migrate a Wrangler project](https://developers.cloudflare.com/cf/wrangler/migrate/index.md):
 
-## Commands `cf` does not support yet
+1. Run `cf migrate --dry-run` to preview the planned changes, then run `cf migrate`.
+2. Read the migration output and resolve every `TODO(@cloudflare)` comment in `cloudflare.config.ts`.
+3. Update `package.json` scripts and CI workflows that call `wrangler dev`, `wrangler deploy`, or `wrangler types` to use `cf`.
+4. Verify the migration with `cf build` and `cf deploy --dry-run`.
 
-`cf` does not support every Wrangler command yet. Run these with `npx wrangler` instead of adding Wrangler to the project. Wrangler does not read `cloudflare.config.ts`, so pass the Worker name:
-
-- Live logs: `npx wrangler tail <WORKER_NAME>`.
-- A single secret: `npx wrangler secret put <SECRET_NAME> --name <WORKER_NAME>`. Or upload secrets with a new Worker version by passing `--secrets-file <PATH>` to `cf deploy` or `cf workers versions create`.
-
-For the current list, refer to "Commands not yet supported" in the [Wrangler to cf reference](https://developers.cloudflare.com/cf/wrangler/reference/index.md).
+Product documentation often shows only Wrangler commands and `wrangler.jsonc` configuration. In a `cf` project, treat those as tasks to translate, not commands to run, and do not add a Wrangler configuration file. Use one CLI per project. For Wrangler equivalents (such as `cf observability tail` for live logs, `cf workers secrets update` for single secrets, or `--secrets-file` on `cf deploy`, `cf previews deploy`, and `cf workers versions create`), use the [Wrangler to cf reference](https://developers.cloudflare.com/cf/wrangler/reference/index.md) or `cf cli search`. Do not translate Wrangler commands from memory. For the full comparison, refer to [`cf` for Wrangler users](https://developers.cloudflare.com/cf/wrangler/index.md).
 
 ## Skill feedback
 
