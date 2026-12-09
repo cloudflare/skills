@@ -86,8 +86,8 @@ Skills are contextual and auto-loaded based on your conversation. When a request
 | sandbox-next | Sandbox on `@cloudflare/sandbox@next` (1.0 preview); recommended for new projects |
 | sandbox-stable | Sandbox on the current stable `@cloudflare/sandbox` package |
 | sandbox-migrate-to-next | Port a stable Sandbox app to `@cloudflare/sandbox@next` |
-| cf-cli | Finding and running Cloudflare CLI (`cf`) commands, and choosing between `cf` and Wrangler |
-| wrangler | Deploying and managing Workers, KV, R2, D1, Vectorize, Queues, Workflows |
+| cf-cli | Cloudflare CLI (`cf`) 1.0 — recommended default CLI for all new and existing Cloudflare projects, including migrating from Wrangler |
+| wrangler | Deploying and managing unmigrated Wrangler projects (`wrangler.jsonc` / `wrangler.toml`) across Workers, KV, R2, D1, Vectorize, Queues, and Workflows |
 | cloudflare-app-bootstrap | Getting a new or checked-out app to a working local request: bindings, secrets, initial data, and verification |
 | workers-best-practices | Writing, reviewing, or configuring production Workers |
 | workers-development | Local development and debugging with Local Explorer: binding data, traces, and logs; routes deployed-Worker debugging to observability |
