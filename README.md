@@ -83,9 +83,9 @@ Skills are contextual and auto-loaded based on your conversation. When a request
 | nextjs-on-cloudflare | Next.js on Workers with vinext; routes to vinext's upstream skills and docs |
 | agents-sdk | Building stateful AI agents with state, scheduling, RPC, MCP servers, email, and streaming chat |
 | durable-objects | Stateful coordination (chat rooms, games, booking), RPC, SQLite, alarms, WebSockets |
-| sandbox-next | Sandbox on `@cloudflare/sandbox@next` (1.0 preview); recommended for new projects |
-| sandbox-stable | Sandbox on the current stable `@cloudflare/sandbox` package |
-| sandbox-migrate-to-next | Port a stable Sandbox app to `@cloudflare/sandbox@next` |
+| sandbox-next | Sandboxes on the current release (`@cloudflare/sandbox` 1.x and the Durable Object container API); use for new projects |
+| sandbox-stable | Existing apps on the legacy `@cloudflare/sandbox` 0.x library |
+| sandbox-migrate-to-next | Move a `@cloudflare/sandbox` 0.x app to Sandbox SDK 1.0 |
 | cf-cli | Finding and running Cloudflare CLI (`cf`) commands, and choosing between `cf` and Wrangler |
 | wrangler | Deploying and managing Workers, KV, R2, D1, Vectorize, Queues, Workflows |
 | cloudflare-app-bootstrap | Getting a new or checked-out app to a working local request: bindings, secrets, initial data, and verification |
