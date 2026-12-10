@@ -1,15 +1,11 @@
-# `@next` examples index
+# Sandbox examples
 
-Pointers only—not a full catalog. Prefer the repo tree and docs.
+Pointers only. Prefer the repository tree and the docs.
 
-https://github.com/cloudflare/sandbox-sdk/tree/next/examples
+<https://github.com/cloudflare/sandbox-sdk/tree/main/examples>
 
-| Example | Use when |
-| ------- | -------- |
-| `minimal` | Basic `@next` Worker |
-| `code-interpreter` | `withInterpreter` |
-| `openai-agents` / `opencode` / `claude-code` / `codex` | Agent harnesses |
-| `collaborative-terminal` / `s3-mount` | Terminals / mounts |
-| `authentication` | Multi-user sandbox IDs |
+Start from the [minimal sandbox template](https://github.com/cloudflare/sandbox-sdk/tree/main/examples/minimal): a `Dockerfile`, a sandbox for each name in the URL, and file reads and writes with `@cloudflare/sandbox`.
 
-Use the **`next`** branch for `@cloudflare/sandbox@next`.
+For task walkthroughs with complete code, use the docs guides instead of guessing from an example: [commands](https://developers.cloudflare.com/sandbox/commands/index.md), [files](https://developers.cloudflare.com/sandbox/files/index.md), [previews](https://developers.cloudflare.com/sandbox/previews/index.md), and [coding agents](https://developers.cloudflare.com/sandbox/coding-agents/index.md).
+
+Check that an example's `@cloudflare/sandbox` version matches the project before copying from it. Examples written for 0.x use `getSandbox()` and do not apply to 1.x.
