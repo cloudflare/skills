@@ -1,10 +1,10 @@
 # Workers Configuration and Observability
 
-Use the project's Wrangler configuration and installed `node_modules/wrangler/config-schema.json` to check fields and binding declarations. Consult current product docs when a field or compatibility requirement needs verification. Doc paths below are relative to `https://developers.cloudflare.com`.
+Use the project's installed `cf/config` types or `node_modules/wrangler/config-schema.json` to check fields and binding declarations. The Wrangler examples below apply to Wrangler projects only. Consult current product docs when a field or compatibility requirement needs verification. Doc paths below are relative to `https://developers.cloudflare.com`.
 
 - [Configuration](#configuration): compatibility dates, Node.js compatibility, generated types, secrets, and config format
 - [Binding consistency](#binding-code-consistency): configuration and code agree
-- [Observability](#observability): enable logs and traces, configure sampling, and emit structured logs
+- [Observability](#observability): enable logs, traces, and Issues, configure sampling, and emit structured logs
 
 ## Configuration
 
@@ -112,21 +112,42 @@ Retrieve [Workers placement](https://developers.cloudflare.com/workers/configura
 
 ## Observability
 
-### Enable Workers Logs and Traces
+Use these defaults for new Workers with runtime code, not assets-only projects. Set them in the source configuration, not just the dashboard or generated build output. Preserve explicit settings, including opt-outs, sampling rates, and environment overrides. `observability.enabled` alone enables logs, not traces or Issues.
 
-Enable Workers Logs and Traces in Wrangler config before deploying to production. Set `observability.enabled` and `observability.traces.enabled` to `true`; the top-level setting alone does not enable traces. Use `head_sampling_rate` to control volume and cost. Use structured JSON logging — `console.log(JSON.stringify({...}))` — so logs are searchable. Use `console.error` for errors (appears at error severity in the dashboard).
+For [`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/index.md), use this object as `worker.observability`:
 
-**Check**: logs and traces are enabled in the target deployment environment, with neither disabled by an environment override. Check `observability.enabled`, `observability.logs.enabled`, and `observability.traces.enabled`, accounting for their defaults. Logging uses structured JSON, not string concatenation.
+```ts
+import type { WorkerConfig } from "cf/config";
+
+const observability: WorkerConfig["observability"] = {
+  enabled: true,
+  logs: { enabled: true },
+  traces: { enabled: true, headSamplingRate: 0.05 },
+  issues: { enabled: true },
+};
+```
+
+For a JavaScript or TypeScript Worker using `wrangler.jsonc`:
 
 ```jsonc
 {
+  "upload_source_maps": true,
   "observability": {
     "enabled": true,
-    "logs": { "enabled": true, "head_sampling_rate": 1 },
-    "traces": { "enabled": true, "head_sampling_rate": 0.01 }
+    "logs": { "enabled": true },
+    "traces": { "enabled": true, "head_sampling_rate": 0.05 },
+    "issues": { "enabled": true }
   }
 }
 ```
+
+Enable [source maps](https://developers.cloudflare.com/workers/observability/source-maps/index.md) for JavaScript and TypeScript so exception stacks point to the original code. With [`cf`](https://developers.cloudflare.com/cf/wrangler/reference/index.md), use `build.sourcemap: true` in the Worker's Vite environment or `uploadSourceMaps: true` in `wrangler.config.ts` for the Wrangler bundler. Keep server maps out of public assets.
+
+**Cost**: Explain that the 5% sampling rate applies only to traces and does not cap spending. On Paid plans, usage above the account's [ingestion and storage allowances](https://developers.cloudflare.com/observability/pricing/index.md) costs extra.
+
+**Check**: Verify all three settings in the target environment against the installed schema. After a requested deployment, check logs and traces for existing traffic. A single request may not be traced, and Issues only groups failures after enablement. Do not deploy or induce failures just to verify these settings.
+
+Use structured JSON for searchable logs and `console.error` for errors.
 
 ```ts
 // Structured JSON — searchable and filterable
@@ -142,4 +163,4 @@ Anti-pattern:
 console.log("Got a request to " + url.pathname);
 ```
 
-**Retrieve**: [Workers Logs](https://developers.cloudflare.com/workers/observability/logs/workers-logs/index.md) and [Traces](https://developers.cloudflare.com/workers/observability/traces/index.md) for current config options.
+**Retrieve**: [Workers Logs](https://developers.cloudflare.com/workers/observability/logs/workers-logs/index.md), [Traces](https://developers.cloudflare.com/workers/observability/traces/index.md), and [Issues](https://developers.cloudflare.com/workers/observability/issues/index.md) for current config options.
