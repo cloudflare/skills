@@ -1,6 +1,6 @@
 # Routing
 
-Fetch https://developers.cloudflare.com/agents/runtime/communication/routing/index.md for complete documentation.
+Fetch https://developers.cloudflare.com/agents/agent-class/routing/index.md for complete documentation.
 
 ## Default URL Pattern
 

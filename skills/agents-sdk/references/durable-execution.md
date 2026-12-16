@@ -1,6 +1,6 @@
 # Durable Execution
 
-Fetch https://developers.cloudflare.com/agents/runtime/execution/durable-execution/index.md for complete documentation.
+Fetch https://developers.cloudflare.com/agents/agent-class/durable-execution/index.md for complete documentation.
 
 Fibers let agent work survive Durable Object eviction. Progress is checkpointed to SQLite; on recovery, you decide what to do.
 

@@ -1,6 +1,6 @@
 # Callable Methods
 
-Fetch https://developers.cloudflare.com/agents/runtime/lifecycle/callable-methods/index.md for complete documentation.
+Fetch https://developers.cloudflare.com/agents/agent-class/callable-methods/index.md for complete documentation.
 
 ## Overview
 

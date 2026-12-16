@@ -5,7 +5,7 @@ Fetch the selected model's page from the [model catalog](https://developers.clou
 | Task | Documentation |
 |------|---------------|
 | Invoke inference through a Worker binding | [Workers bindings](https://developers.cloudflare.com/workers-ai/configuration/bindings/index.md) |
-| Invoke inference over HTTP | [REST API reference](https://developers.cloudflare.com/api/resources/ai/methods/run/index.md) |
+| Invoke inference over HTTP | [REST API reference](https://developers.cloudflare.com/api/ai/methods/run-model/index.md) |
 | Stream text or use SDK abstractions | [Vercel AI SDK](https://developers.cloudflare.com/workers-ai/configuration/ai-sdk/index.md), or the selected model's streaming example |
 | Define tools and handle tool results | [Function calling](https://developers.cloudflare.com/workers-ai/features/function-calling/index.md) |
 | Request structured output | [JSON mode](https://developers.cloudflare.com/workers-ai/features/json-mode/index.md) |

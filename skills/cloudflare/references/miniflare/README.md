@@ -7,7 +7,7 @@ Miniflare provides programmatic control of local Workers simulation. Read the li
 | Need | Start here |
 |------|------------|
 | Unit tests that execute in the Workers runtime | [Workers Vitest setup](https://developers.cloudflare.com/workers/testing/vitest-integration/write-your-first-test/index.md) |
-| Integration tests against built Workers | [Integration test harness](https://developers.cloudflare.com/workers/testing/test-harness/index.md) |
+| Integration tests against built Workers | [Integration test harness](https://developers.cloudflare.com/workers/testing/test-server/index.md) |
 | Low-level simulator control for a custom harness | [Miniflare testing guide](https://developers.cloudflare.com/workers/testing/miniflare/writing-tests/index.md) |
 | Binding access from a Node.js process | [Wrangler getPlatformProxy](https://developers.cloudflare.com/workers/wrangler/api/index.md#getplatformproxy) |
 
