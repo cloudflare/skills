@@ -44,7 +44,7 @@ await message.forward("team@company.com", new Headers({
 }));
 ```
 
-Destination must be verified first (Dashboard or `wrangler email routing addresses create`).
+If the destination is already verified on this account, you can forward to it directly. For a new destination, add it in the dashboard or run `wrangler email routing addresses create team@example.com`. If verification is pending, open the confirmation email in the destination mailbox and select **Verify email address** before using it for forwarding. See [Add a destination address](https://developers.cloudflare.com/email-service/configuration/destination-addresses/index.md#add-a-destination-address).
 
 ### Reject
 
