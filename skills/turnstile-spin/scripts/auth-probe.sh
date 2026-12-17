@@ -10,6 +10,7 @@
 # Outputs JSON to stdout, always exits 0. The agent reads `status`:
 #   "ok"                ; selected account passed the Turnstile Edit-scope probe
 #   "missing_token"     ; no token set, python3 unavailable, or account enumeration failed
+#   "cleanup_failed"    ; a probe widget was created and deletion could not be confirmed
 #   "missing_scope"     ; token lacks Account.Turnstile:Edit on the selected account
 #   "multiple_accounts" ; token covers >1 accounts and $CLOUDFLARE_ACCOUNT_ID is unset
 #   "account_mismatch"  ; $CLOUDFLARE_ACCOUNT_ID is set but is not in the token's accounts list
@@ -170,8 +171,7 @@ fi
 #
 # The API rejects the empty-name/empty-domains payload with 400 today, so
 # no widget is created. If validation ever loosens and the probe accidentally
-# creates one, we detect the returned sitekey and DELETE it as a safety net
-# so the probe stays side-effect-free.
+# creates one, we attempt deletion and report any unconfirmed cleanup.
 account_enc=$(python3 -I -c 'import sys, urllib.parse; print(urllib.parse.quote(sys.argv[1], safe=""))' "$account_id")
 
 if ! probe_response="$(
@@ -235,15 +235,26 @@ created_sitekey="${probe_output#*|}"
 if [ -n "$created_sitekey" ]; then
   echo "auth-probe: probe unexpectedly created widget $created_sitekey; cleaning up..." >&2
   sk_enc=$(python3 -I -c 'import sys, urllib.parse; print(urllib.parse.quote(sys.argv[1], safe=""))' "$created_sitekey")
-  cleanup_code=$(
-    printf 'header = "Authorization: Bearer %s"\n' "$token" |
-      curl --disable --config - --silent --show-error --output /dev/null --write-out "%{http_code}" -X DELETE \
-        "https://api.cloudflare.com/client/v4/accounts/$account_enc/challenges/widgets/$sk_enc" || echo "000"
-  )
-  case "$cleanup_code" in
-    2*) echo "auth-probe: cleanup DELETE for widget $created_sitekey succeeded (HTTP $cleanup_code)." >&2 ;;
-    *)  echo "auth-probe: cleanup DELETE for widget $created_sitekey FAILED (HTTP $cleanup_code). Please remove it from the Turnstile dashboard manually." >&2 ;;
-  esac
+  if ! printf 'header = "Authorization: Bearer %s"\n' "$token" |
+    curl --disable --config - --silent --show-error --write-out $'\n%{http_code}' -X DELETE \
+      "https://api.cloudflare.com/client/v4/accounts/$account_enc/challenges/widgets/$sk_enc" |
+    python3 -I -c '
+import json, sys
+body, _, code = sys.stdin.read().rpartition("\n")
+if code == "204":
+    sys.exit(0)
+try:
+    result = json.loads(body)
+except ValueError:
+    sys.exit(1)
+sys.exit(0 if code.startswith("2") and isinstance(result, dict) and result.get("success") is True else 1)
+'; then
+    echo "auth-probe: could not confirm deletion of widget $created_sitekey. Check the Turnstile dashboard." >&2
+    emit "$(python3 -I -c '
+import json, sys
+print(json.dumps({"status":"cleanup_failed","account_id":sys.argv[1],"sitekey":sys.argv[2]}))
+' "$account_id" "$created_sitekey")"
+  fi
 fi
 
 case "$verdict" in
