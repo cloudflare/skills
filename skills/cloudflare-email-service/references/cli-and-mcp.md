@@ -71,7 +71,7 @@ async () => {
 }
 ```
 
-Then use `execute` to call them — for example, checking sending limits or sending an email:
+Then use `execute` to call them — for example, checking sending limits or sending an email. The examples read `accountId`, which the server binds to the session's account only when the session can reach exactly one. In a session with access to several accounts, pass the target account's ID as the `execute` tool's `account_id` argument, alongside `code`; otherwise reading `accountId` throws. To find account IDs, call `GET /accounts` in `execute`. See [Cloudflare's own MCP servers](https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/index.md).
 
 ```javascript
 // execute tool — check sending quota
