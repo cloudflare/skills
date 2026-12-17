@@ -2,45 +2,20 @@
 
 ## Webhooks
 
-Fetch https://developers.cloudflare.com/agents/communication-channels/webhooks/index.md for complete documentation.
+Follow the Quick start in the
+[Webhooks documentation](https://developers.cloudflare.com/agents/agent-class/communication-channels/webhooks/index.md)
+to verify and route external webhooks to agent instances.
 
-Route external webhooks to agent instances via `onRequest`:
+Read the raw request body once per handler, await provider-specific signature
+verification, and reject missing or invalid signatures. Only then parse the same
+body and use authenticated payload data to determine the target agent.
 
-```typescript
-export default {
-  async fetch(req: Request, env: Env) {
-    const url = new URL(req.url);
-    if (url.pathname.startsWith("/webhooks/")) {
-      const entityId = url.pathname.split("/")[2];
-      const agent = getAgentByName(env.MyAgent, entityId);
-      return agent.fetch(req);
-    }
-    return routeAgentRequest(req, env);
-  }
-};
-```
-
-In the agent:
-
-```typescript
-export class MyAgent extends Agent<Env, State> {
-  async onRequest(request: Request) {
-    const signature = request.headers.get("X-Signature");
-    if (!verifySignature(signature, await request.text(), this.env.WEBHOOK_SECRET)) {
-      return new Response("Unauthorized", { status: 401 });
-    }
-    const payload = JSON.parse(await request.text());
-    this.queue("processWebhook", payload);
-    return new Response("OK", { status: 202 });
-  }
-}
-```
-
-**Tips:** Respond quickly (200/202), verify signatures, deduplicate with stored event IDs, use `queue()` for async processing.
+**Tips:** Deduplicate deliveries using stored event IDs. Queue slow work with
+`queue()` and acknowledge accepted deliveries promptly (200/202).
 
 ## Push Notifications
 
-Fetch https://developers.cloudflare.com/agents/communication-channels/webhooks/push-notifications/index.md for complete documentation.
+Fetch https://developers.cloudflare.com/agents/agent-class/communication-channels/webhooks/push-notifications/index.md for complete documentation.
 
 Web Push via VAPID from agents. Store subscriptions in agent state, send via `web-push`.
 
