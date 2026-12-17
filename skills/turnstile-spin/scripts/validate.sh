@@ -3,7 +3,12 @@
 # exported environment variables, logs, or temporary files.
 
 set +x
+set +a
 set -euo pipefail
+
+# Assignments retain inherited export attributes. Keep credentials and API
+# responses private to this shell before running any helper.
+unset API_TOKEN WIDGET_SECRET WIDGET_API_SECRET WIDGET_RESPONSE SITEVERIFY_RESPONSE
 
 usage() {
   echo "Usage: printf '%s' \"\$TURNSTILE_SECRET\" | $0 --sitekey <sitekey> --account-id <account-id> --expected-domains '<json-array>'" >&2
