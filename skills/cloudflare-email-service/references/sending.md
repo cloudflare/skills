@@ -12,7 +12,7 @@ Read the documentation for the selected task before implementing. Inspect the pr
 | Add files, inline images, or uploaded attachments | [Email attachments](https://developers.cloudflare.com/email-service/examples/email-sending/email-attachments/index.md) |
 | Set custom headers or diagnose header validation | [Email headers](https://developers.cloudflare.com/email-service/reference/headers/index.md) |
 | Check recipient, message-size, or sending quotas | [Limits](https://developers.cloudflare.com/email-service/platform/limits/index.md) |
-| Choose local simulation or remote delivery | [Local email sending](https://developers.cloudflare.com/email-service/local-development/sending/index.md) |
+| Choose local simulation or remote delivery | [Local email sending](https://developers.cloudflare.com/email-service/observability/local-development/sending/index.md) |
 | Interpret send results and binding errors | [Workers API response and error handling](https://developers.cloudflare.com/email-service/api/send-emails/workers-api/index.md#error-handling) |
 | Send, receive, route, and securely reply from an Agent | [Email agent walkthrough](https://developers.cloudflare.com/agents/examples/email-agent/index.md) |
 

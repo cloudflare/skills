@@ -1,6 +1,6 @@
 # Configuration
 
-Fetch https://developers.cloudflare.com/agents/runtime/operations/configuration/index.md for complete documentation.
+Fetch the Configure Wrangler section of https://developers.cloudflare.com/agents/getting-started/quick-start/index.md for the `wrangler.jsonc` an agent needs. For other Wrangler settings, see https://developers.cloudflare.com/workers/wrangler/configuration/index.md.
 
 ## Wrangler Config (`wrangler.jsonc`)
 
