@@ -19,13 +19,13 @@ Consider adding a **DMARC** record if you don't have one: `v=DMARC1; p=quarantin
 
 **Hard bounces** — permanent failures (address doesn't exist, domain doesn't exist). Never retried. Address auto-added to suppression list. Sending to suppressed address returns `E_RECIPIENT_SUPPRESSED`.
 
-**Soft bounces** — temporary failures (mailbox full, server down, greylisting). Cloudflare auto-retries with exponential backoff.
+**Soft bounces** — temporary failures (mailbox full, server down, greylisting). Cloudflare auto-retries with exponential backoff and can suppress the address temporarily.
 
 ## Suppression Lists
 
-**Account list** (your account) — spam complaints from recipients. Cloudflare integrates with Postmasters to auto-suppress. You can manually add/remove addresses in the Dashboard.
+Cloudflare adds entries after bounces and spam complaints, usually for the sending domain of the original message only. You can also add entries yourself, for one sending domain or the whole account.
 
-See the [suppressions docs](https://developers.cloudflare.com/email-service/concepts/suppressions/index.md) for details.
+See the [suppressions docs](https://developers.cloudflare.com/email-service/concepts/suppressions/index.md) for scopes, triggers, and expiration.
 
 ## Your Responsibilities
 
@@ -92,53 +92,7 @@ Returns:
 
 ### Suppression List
 
-Addresses that hard-bounced or received spam complaints are auto-suppressed. You can query and manage suppressions via the API.
-
-**List suppressions (account-wide):**
-
-```bash
-curl "https://api.cloudflare.com/client/v4/accounts/{account_id}/email/sending/suppression?page=1&per_page=100&order=created_at&direction=desc" \
-  --header "Authorization: Bearer <API_TOKEN>"
-```
-
-Returns:
-
-```json
-{
-  "page": 1,
-  "per_page": 100,
-  "total": 2,
-  "result": [
-    {
-      "id": "396a5436-d4b0-42a6-b3fc-48e8fa522321",
-      "email": "bounced@example.com",
-      "reason": "hard_bounce",
-      "created_at": "2026-03-15T10:00:00Z",
-      "expires_at": null
-    }
-  ]
-}
-```
-
-Query params: `page`, `per_page` (max 1000), `order` (`email` | `expires_at` | `created_at`), `direction` (`asc` | `desc`).
-
-**Manually suppress an address:**
-
-```bash
-curl -X POST "https://api.cloudflare.com/client/v4/accounts/{account_id}/email/sending/suppression" \
-  --header "Authorization: Bearer <API_TOKEN>" \
-  --header "Content-Type: application/json" \
-  --data '{ "email": "user@example.com", "expires_at": "2026-06-01T00:00:00Z" }'
-```
-
-`expires_at` is optional — omit for permanent suppression.
-
-**Remove a suppression:**
-
-```bash
-curl -X DELETE "https://api.cloudflare.com/client/v4/accounts/{account_id}/email/sending/suppression/{suppression_id}" \
-  --header "Authorization: Bearer <API_TOKEN>"
-```
+To list, add, or remove suppressions, see [Manage suppressions](https://developers.cloudflare.com/email-service/configuration/suppressions/index.md) and the [suppressions API reference](https://developers.cloudflare.com/api/email-sending/suppressions/index.md).
 
 ### GraphQL Analytics API
 
