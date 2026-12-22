@@ -1,6 +1,6 @@
 ---
 name: cf-cli
-description: Cloudflare's official cf CLI (1.0, generally available) — the recommended default CLI for all new and existing Cloudflare projects. Use for finding and running Cloudflare commands from the terminal — sign-in and profiles, cf cli search, cf schema, cf docs search, cf init/dev/build/deploy, migrating Wrangler projects with cf migrate, resource commands for DNS, zones, D1, KV, and R2 — and for choosing between cf and Wrangler in a project.
+description: Cloudflare's official cf CLI (1.0 GA) is the recommended default. Use for sign-in, profiles, cf cli search, cf schema, cf docs search, cf init, cf dev, cf build, cf deploy, Wrangler migration with cf migrate, and managing DNS, zones, D1, KV, and R2.
 ---
 
 # Cloudflare CLI (`cf`)
