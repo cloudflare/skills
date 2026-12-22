@@ -15,7 +15,7 @@ wrangler email routing
 
 wrangler email sending
 ├── enable/disable   <domain>          # Toggle email sending
-├── dns get          <domain>          # Show sending DNS records (SPF, DKIM)
+├── dns get          <domain>          # Show sending DNS records
 ├── send             --from --to ...   # Send an email (builder flags)
 └── send-raw         --from --to ...   # Send a raw MIME email
 ```
@@ -27,7 +27,7 @@ wrangler email sending
 1. Navigate to **Compute & AI** > **Email Service** > **Email Sending** (or **Email Routing**)
 2. Select **Onboard Domain** > choose domain > **Add records and onboard**
 
-This auto-adds SPF (TXT) and DKIM (CNAME/TXT) records. DNS usually propagates within 5-15 minutes.
+This adds the [DNS records for the selected service](https://developers.cloudflare.com/email-service/configuration/domains/index.md#dns-record-configuration-details). DNS usually propagates within 5-15 minutes.
 
 ### Via CLI
 

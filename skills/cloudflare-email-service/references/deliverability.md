@@ -4,16 +4,16 @@ For full details, see the [deliverability docs](https://developers.cloudflare.co
 
 ## What Cloudflare Handles
 
-When you onboard a domain, Cloudflare auto-configures:
+Onboarding a domain for Email Sending adds the sending DNS records. See [Sending records](https://developers.cloudflare.com/email-service/configuration/domains/index.md#sending-records) for names, types, and values.
 
-- **SPF** — TXT records authorizing Cloudflare's sending infrastructure
-- **DKIM** — Records for cryptographic signing of outbound emails
+Cloudflare also handles:
+
 - **IP reputation** — Managed sending infrastructure optimized for deliverability
 - **Soft bounce retries** — Automatic exponential backoff for temporary failures
 - **Suppression lists** — Hard-bounced addresses automatically blocked
 - **Feedback loops** — ISP complaint signals processed and acted on
 
-Consider adding a **DMARC** record if you don't have one: `v=DMARC1; p=quarantine; rua=mailto:dmarc-reports@yourdomain.com`
+If the domain has no **DMARC** record, onboarding adds one with `p=reject`; an existing record is left unchanged. Check the policy if other services also send mail from the domain.
 
 ## Bounce Handling
 
