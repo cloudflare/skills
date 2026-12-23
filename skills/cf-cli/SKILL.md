@@ -28,6 +28,22 @@ Docs index: https://developers.cloudflare.com/cf/llms.txt
 | Environment variables | https://developers.cloudflare.com/cf/environment-variables/index.md |
 | Find slow or expensive D1 databases and queries with `cf sql query` | https://developers.cloudflare.com/d1/observability/find-expensive-queries/index.md |
 
+## Observability, alerts, and Workers issues
+
+Alerting, notification, and Workers issue commands are generated from the API schema too, so find their names with `cf cli search` and confirm the flags with `cf schema` before changing a policy.
+
+| Topic | Page |
+|-------|------|
+| Account observability | https://developers.cloudflare.com/observability/index.md |
+| Alerts and notifications | https://developers.cloudflare.com/notifications/index.md |
+| Platform notifications available per plan | https://developers.cloudflare.com/notifications/notification-available/index.md |
+| Alert history | https://developers.cloudflare.com/notifications/notification-history/index.md |
+| Threshold, anomaly, and SLO monitors | https://developers.cloudflare.com/notifications/monitors/index.md |
+| Alerts for security events | https://developers.cloudflare.com/waf/reference/alerts/index.md |
+| Worker observability | https://developers.cloudflare.com/workers/observability/index.md |
+| Worker issues | https://developers.cloudflare.com/workers/observability/issues/index.md |
+| Investigating a Worker issue | https://developers.cloudflare.com/workers/observability/issues/investigate/index.md |
+
 ## FIRST: check installation and sign in
 
 ```bash
