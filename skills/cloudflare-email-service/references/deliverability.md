@@ -57,19 +57,7 @@ Per-domain and account-wide analytics are available in the Cloudflare dashboard:
 
 ### Send Response
 
-Every send (REST API or Workers binding) returns immediate delivery feedback. Check the response to track per-send outcomes:
-
-```json
-{
-  "result": {
-    "delivered": ["user@example.com"],
-    "permanent_bounces": ["bad@nonexistent.com"],
-    "queued": ["slow@recipient.com"]
-  }
-}
-```
-
-Log these to build your own delivery rate metrics.
+The response depends on how you send. The Workers binding's `send()` returns only `messageId`. The REST API also returns per-recipient delivery status; see the [REST API response](https://developers.cloudflare.com/email-service/api/send-emails/rest-api/index.md#response).
 
 ### Sending Limits
 
