@@ -17,8 +17,7 @@ Set `compatibility_date` to today on new projects. Encourage periodic updates on
 ```jsonc
 // wrangler.jsonc
 {
-  "compatibility_date": "$today",  // Replace with today's date (YYYY-MM-DD)
-  "compatibility_flags": ["nodejs_compat"]
+  "compatibility_date": "$today"  // Replace with today's date (YYYY-MM-DD)
 }
 ```
 
@@ -26,15 +25,22 @@ Set `compatibility_date` to today on new projects. Encourage periodic updates on
 
 ### Enable nodejs_compat
 
-The `nodejs_compat` flag enables Node.js built-in modules (`node:crypto`, `node:buffer`, `node:stream`). Many libraries require it. Missing this flag causes cryptic import errors at runtime.
+Node.js built-in modules (`node:crypto`, `node:buffer`, `node:stream`) need Node.js compatibility. Many libraries require it. Missing it causes cryptic import errors at runtime.
 
-**Check**: `compatibility_flags` includes `"nodejs_compat"`.
+Whether a Worker has it depends on its `compatibility_date` ([Node.js compatibility](https://developers.cloudflare.com/workers/runtime-apis/nodejs/index.md)):
+
+- `2026-08-04` or later: Node.js compatibility (`nodejs_compat` and `nodejs_compat_v2`) is on by default. The flags are not needed; leave them out of new configurations. It is off only if both `no_nodejs_compat` and `no_nodejs_compat_v2` are set.
+- `2024-09-23` through `2026-08-03`: it is on only if `compatibility_flags` includes `"nodejs_compat"`.
 
 ```jsonc
+// Only needed when compatibility_date is before 2026-08-04
 {
+  "compatibility_date": "2026-08-03",
   "compatibility_flags": ["nodejs_compat"]
 }
 ```
+
+**Check**: Node.js compatibility is on for the configured date, as described above. Do not flag a missing `"nodejs_compat"` flag when `compatibility_date` is `2026-08-04` or later.
 
 ### Generate binding types with wrangler types
 
