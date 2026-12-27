@@ -1,6 +1,6 @@
 ---
 name: agents-sdk
-description: Build, debug, or review Cloudflare Agents SDK applications using the agents package.
+description: Build, debug, or review Cloudflare Agents SDK applications using the agents package, including agent state and chat history. For state management directly through the Durable Objects API, use durable-objects instead.
 ---
 
 # Cloudflare Agents SDK

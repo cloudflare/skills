@@ -1,6 +1,6 @@
 ---
 name: durable-objects
-description: Build, debug, or review Cloudflare Durable Objects code for persistent state and coordination.
+description: Build, debug, or review Cloudflare Durable Objects code for persistent state and coordination. For agent state or chat history managed by the Agents SDK, use agents-sdk instead.
 ---
 
 # Durable Objects
