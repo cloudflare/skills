@@ -108,88 +108,17 @@ async email(message, env, ctx) {
 
 ## Store and Reply Later (Human-in-the-Loop)
 
-A common pattern is to store incoming emails in a Durable Object (SQLite) so a human or AI agent can review and reply later — rather than replying immediately in the `email()` handler. This enables support inboxes, approval workflows, and AI-drafted replies.
-
-### Architecture
-
-```
-Email Routing → email() handler → parse + store in DO → user reviews later → reply via send_email binding
-```
-
-The `email()` handler stores the email and returns immediately. Replies happen later via a separate HTTP request or agent action.
-
 ### Receive and Store
 
-```typescript
-import PostalMime from "postal-mime";
+In the `email()` handler, store the message for review along with its `Message-ID`, `References`, and `In-Reply-To` headers.
 
-export class MailboxDO extends DurableObject {
-  async storeEmail(from: string, to: string, subject: string, body: string,
-                   messageId: string, inReplyTo: string | null) {
-    this.ctx.storage.sql.exec(
-      `INSERT INTO emails (sender, recipient, subject, body, message_id, in_reply_to, date, read)
-       VALUES (?, ?, ?, ?, ?, ?, datetime('now'), 0)`,
-      from, to, subject, body, messageId, inReplyTo
-    );
-  }
-}
-
-export default {
-  async email(message, env, ctx) {
-    const raw = await new Response(message.raw).arrayBuffer();
-    const parsed = await PostalMime.parse(raw);
-
-    const id = env.MAILBOX.idFromName(message.to);
-    const stub = env.MAILBOX.get(id);
-
-    await stub.storeEmail(
-      message.from,
-      message.to,
-      parsed.subject || "(no subject)",
-      parsed.text || parsed.html || "",
-      message.headers.get("message-id") || "",
-      message.headers.get("in-reply-to") || null,
-    );
-
-    // Optionally trigger an AI agent to draft a reply (non-blocking)
-    // ctx.waitUntil(notifyAgent(env, message.to, emailId));
-  },
-} satisfies ExportedHandler<Env>;
-```
+See [Email storage and processing](https://developers.cloudflare.com/email-service/examples/email-routing/email-storage/index.md) for KV and queue examples. For a SQLite-backed mailbox, follow [Access Durable Objects Storage](https://developers.cloudflare.com/durable-objects/best-practices/access-durable-objects-storage/index.md) to initialize the schema before the first write and type the query results.
 
 ### Reply Later
 
-When a user (or agent) decides to reply, build proper threading headers and send via the `send_email` binding:
+Send the approved reply from a separate HTTP handler or agent action using the [Workers API](https://developers.cloudflare.com/email-service/api/send-emails/workers-api/index.md) and a `send_email` binding.
 
-```typescript
-// In an HTTP handler or agent tool — not in the email() handler
-async function replyToStoredEmail(env: Env, original: StoredEmail, replyBody: string) {
-  // Build threading headers (In-Reply-To + References per RFC 2822)
-  const headers: Record<string, string> = {};
-  if (original.messageId) {
-    headers["In-Reply-To"] = original.messageId;
-    headers["References"] = original.messageId;
-  }
-
-  await env.EMAIL.send({
-    to: original.sender,
-    from: original.recipient,
-    subject: `Re: ${original.subject}`,
-    text: replyBody,
-    html: `<p>${replyBody}</p>`,
-    headers,
-  });
-}
-```
-
-### Key Design Points
-
-- **Buffer `message.raw` once**, parse with `postal-mime`, then store structured fields. Don't store the raw stream.
-- **Extract `Message-ID`, `In-Reply-To`, and `References`** headers during ingest for threading. Fall back to subject-based matching for emails without threading headers.
-- **Use Durable Object SQLite** for per-mailbox storage — each mailbox gets its own DO instance keyed by email address, providing natural isolation.
-- **Store attachments separately** in R2 (binary blobs), with metadata in SQLite.
-- **Defer heavy work** (AI drafting, notifications) via `ctx.waitUntil()` so the `email()` handler returns quickly.
-- **Never auto-send from the `email()` handler** in a human-in-the-loop flow. Store a draft, let the user review, then send via a separate action.
+See [Email headers](https://developers.cloudflare.com/email-service/reference/headers/index.md) for supported threading headers. [RFC 5322 section 3.6.4](https://datatracker.ietf.org/doc/html/rfc5322#section-3.6.4) explains how to extend the stored `References` chain and when to fall back to a single message ID in `In-Reply-To`.
 
 ## Gotchas
 
