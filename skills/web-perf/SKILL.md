@@ -39,14 +39,16 @@ If the user wants Chrome DevTools MCP setup, consult its [installation guide](ht
 
 ## Quick Reference
 
+Page tools require a `pageId`. Get `<pageId>` from `list_pages`.
+
 | Task | Tool Call |
 |------|-----------|
-| Load page | `navigate_page(url: "...")` |
-| Start trace | `performance_start_trace(autoStop: true, reload: true)` |
-| Analyze insight | `performance_analyze_insight(insightSetId: "...", insightName: "...")` |
-| List requests | `list_network_requests(resourceTypes: ["Script", "Stylesheet", ...])` |
-| Request details | `get_network_request(reqid: <id>)` |
-| A11y snapshot | `take_snapshot(verbose: true)` |
+| Load page | `navigate_page(pageId: <pageId>, url: "...")` |
+| Start trace | `performance_start_trace(pageId: <pageId>, autoStop: true, reload: true, ignoreCache: true)` |
+| Analyze insight | `performance_analyze_insight(pageId: <pageId>, insightSetId: "...", insightName: "...")` |
+| List requests | `list_network_requests(pageId: <pageId>, resourceTypes: ["script", "stylesheet", ...])` |
+| Request details | `get_network_request(pageId: <pageId>, reqid: <reqid>)` |
+| A11y snapshot | `take_snapshot(pageId: <pageId>, verbose: true)` |
 
 ## Workflow
 
@@ -65,12 +67,12 @@ Audit Progress:
 
 1. Navigate to the target URL:
    ```
-   navigate_page(url: "<target-url>")
+   navigate_page(pageId: <pageId>, url: "<target-url>")
    ```
 
 2. Start a performance trace with reload to capture cold-load metrics:
    ```
-   performance_start_trace(autoStop: true, reload: true)
+   performance_start_trace(pageId: <pageId>, autoStop: true, reload: true, ignoreCache: true)
    ```
 
 3. Wait for trace completion, then retrieve results.
@@ -93,11 +95,11 @@ Common insight names:
 | CLS | `CLSCulprits` | Elements causing layout shifts (images without dimensions, injected content, font swaps) |
 | Render Blocking | `RenderBlocking` | CSS/JS blocking first paint |
 | Document Latency | `DocumentLatency` | Server response time issues |
-| Network Dependencies | `NetworkRequestsDepGraph` | Request chains delaying critical resources |
+| Network Dependencies | `NetworkDependencyTree` | Request chains delaying critical resources |
 
 Example:
 ```
-performance_analyze_insight(insightSetId: "<id-from-trace>", insightName: "LCPBreakdown")
+performance_analyze_insight(pageId: <pageId>, insightSetId: "<id-from-trace>", insightName: "LCPBreakdown")
 ```
 
 **Key thresholds (good/needs-improvement/poor):**
@@ -113,7 +115,7 @@ performance_analyze_insight(insightSetId: "<id-from-trace>", insightName: "LCPBr
 
 List all network requests to identify optimization opportunities:
 ```
-list_network_requests(resourceTypes: ["Script", "Stylesheet", "Document", "Font", "Image"])
+list_network_requests(pageId: <pageId>, resourceTypes: ["script", "stylesheet", "document", "font", "image"])
 ```
 
 **Look for:**
@@ -127,14 +129,14 @@ list_network_requests(resourceTypes: ["Script", "Stylesheet", "Document", "Font"
 
 For detailed request info:
 ```
-get_network_request(reqid: <id>)
+get_network_request(pageId: <pageId>, reqid: <reqid>)
 ```
 
 ### Phase 4: Accessibility Snapshot
 
 Take an accessibility tree snapshot:
 ```
-take_snapshot(verbose: true)
+take_snapshot(pageId: <pageId>, verbose: true)
 ```
 
 **Flag high-level gaps:**
