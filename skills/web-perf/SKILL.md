@@ -50,7 +50,7 @@ Page tools require a `pageId`. Get `<pageId>` from `list_pages`.
 | Analyze insight | `performance_analyze_insight(pageId: <pageId>, insightSetId: "...", insightName: "...")` |
 | List requests | `list_network_requests(pageId: <pageId>, resourceTypes: ["script", "stylesheet", ...])` |
 | Request details | `get_network_request(pageId: <pageId>, reqid: <reqid>)` |
-| A11y snapshot | `take_snapshot(pageId: <pageId>, verbose: true)` |
+| A11y audit | `lighthouse_audit(pageId: <pageId>, mode: "snapshot")` |
 
 ## Workflow
 
@@ -61,7 +61,7 @@ Audit Progress:
 - [ ] Phase 1: Performance trace (navigate + record)
 - [ ] Phase 2: Core Web Vitals analysis (includes CLS culprits)
 - [ ] Phase 3: Network analysis
-- [ ] Phase 4: Accessibility snapshot
+- [ ] Phase 4: Accessibility check
 - [ ] Phase 5: Codebase analysis (skip if third-party site)
 - [ ] Phase 6: Interaction trace (INP)
 ```
@@ -149,18 +149,22 @@ For detailed request info:
 get_network_request(pageId: <pageId>, reqid: <reqid>)
 ```
 
-### Phase 4: Accessibility Snapshot
+### Phase 4: Accessibility Check
 
-Take an accessibility tree snapshot:
+Run an automated audit:
 ```
-take_snapshot(pageId: <pageId>, verbose: true)
+lighthouse_audit(pageId: <pageId>, mode: "snapshot")
 ```
 
-**Flag high-level gaps:**
-- Missing or duplicate ARIA IDs
-- Elements with poor contrast ratios (check against WCAG AA: 4.5:1 for normal text, 3:1 for large text)
-- Focus traps or missing focus indicators
-- Interactive elements without accessible names
+It covers checks such as color contrast and missing names and labels. Snapshot mode audits the page as currently rendered, so to audit a mobile layout, set the viewport with `emulate` first and pass `device: "mobile"`. Long element lists are cut off, so read the saved report for the rest. If the tool is unavailable, use `take_snapshot(pageId: <pageId>, verbose: true)` for names and structure only.
+
+A clean result does not prove the page is accessible, so also check:
+
+- **Duplicate IDs**, which the audit may not report: `evaluate_script` with `() => [...document.querySelectorAll('[id]')].map(e => e.id).filter((id, i, all) => all.indexOf(id) !== i)`
+- **Keyboard traps:** `press_key` with `Tab` and `Shift+Tab`, then `take_snapshot` to confirm focus can leave each component in both directions. A modal dialog should keep focus inside, so check instead that the keyboard can close it and focus returns to the page
+- **Visible focus:** `take_screenshot` after a key press
+
+For deeper testing, see the [a11y-debugging skill](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/skills/a11y-debugging/SKILL.md).
 
 ## Phase 5: Codebase Analysis
 
@@ -228,6 +232,8 @@ Present findings as:
 2. **Top Issues** - Prioritized list of problems with estimated impact (high/medium/low)
 3. **Recommendations** - Specific, actionable fixes with code snippets or config changes
 4. **Codebase Findings** - Framework/bundler detected, optimization opportunities (omit if no codebase access)
+5. **Accessibility** - Failing audits with the affected elements, and the manual check results
+6. **Not Measured** - Anything skipped or unavailable, and why
 
 ## Skill feedback
 
