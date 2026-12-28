@@ -6,7 +6,9 @@ Use this reference for containerized applications on the Workers platform, inclu
 
 Use [Containers](https://developers.cloudflare.com/containers/index.md) for existing container images, custom runtimes, system dependencies, full filesystem access, or workloads needing additional CPU and memory. Use [Workers](https://developers.cloudflare.com/workers/index.md) when the application fits the Workers runtime without those requirements.
 
-Containers are controlled through [Durable Objects](https://developers.cloudflare.com/durable-objects/index.md). An instance's identity does not make its filesystem persistent: design for restarts and store durable data outside the container disk. Read [Container lifecycle](https://developers.cloudflare.com/containers/concepts/architecture/index.md) and [Container interface](https://developers.cloudflare.com/containers/api/durable-object-container/index.md) for the relationship between the process, its Durable Object, and persistent storage.
+Containers are controlled through [Durable Objects](https://developers.cloudflare.com/durable-objects/index.md). An instance's identity does not make its filesystem persistent: design for restarts and store durable data outside the container disk. Read [Container lifecycle](https://developers.cloudflare.com/containers/concepts/architecture/index.md) and [Durable Object Container API](https://developers.cloudflare.com/containers/api/durable-object-container/index.md) for the relationship between the process, its Durable Object, and persistent storage.
+
+The `@cloudflare/containers` package and its `Container` class are deprecated. If a project still uses them, read the [migration guide](https://developers.cloudflare.com/containers/guides/migrate-to-durable-object-container-api/index.md) before changing lifecycle or scheduling code.
 
 ## Find the documentation for the task
 

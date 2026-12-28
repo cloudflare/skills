@@ -4,7 +4,7 @@ Use the current documentation to diagnose behavior instead of relying on copied 
 
 | Symptom or concern | Documentation to read |
 | --- | --- |
-| Startup timeout or unavailable port | [`start()`](https://developers.cloudflare.com/containers/api/durable-object-container/index.md#start), [Container attributes](https://developers.cloudflare.com/containers/api/durable-object-container/index.md#attributes), and [first-deploy provisioning](https://developers.cloudflare.com/containers/get-started/index.md) |
+| Startup timeout or unavailable port | [`start()`](https://developers.cloudflare.com/containers/api/durable-object-container/index.md#start), [TCP port API](https://developers.cloudflare.com/containers/api/durable-object-container/index.md#gettcpport), [readiness example](https://developers.cloudflare.com/containers/examples/status-hooks/index.md#observe-readiness-and-exit), and [first-deploy provisioning](https://developers.cloudflare.com/containers/get-started/index.md) |
 | WebSocket forwarding fails | [WebSocket example](https://developers.cloudflare.com/containers/examples/websocket/index.md) and [TCP port API](https://developers.cloudflare.com/containers/api/durable-object-container/index.md#gettcpport) |
 | Background work stops on idle expiry | [Inactivity timeout](https://developers.cloudflare.com/containers/api/durable-object-container/index.md#setinactivitytimeout) and [`monitor()`](https://developers.cloudflare.com/containers/api/durable-object-container/index.md#monitor) |
 | Scheduled callbacks do not run | [Durable Object alarms](https://developers.cloudflare.com/durable-objects/api/alarms/index.md) |
