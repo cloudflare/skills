@@ -1,16 +1,16 @@
 # Containers patterns
 
-Choose instance identity based on the workload: per-user/session or per-job identities for affinity, one shared identity for a singleton, and interchangeable instances for stateless requests. Read [scaling and routing](https://developers.cloudflare.com/containers/configuration/scaling-and-routing/index.md) for current helpers and scaling behavior before implementing that choice.
+Choose instance identity based on the workload: per-user/session or per-job identities for affinity, one shared identity for a singleton, and interchangeable instances for stateless requests. Read [scaling and routing](https://developers.cloudflare.com/containers/configuration/scaling-and-routing/index.md) for current routing and scaling behavior before implementing that choice.
 
 | Task | Documentation |
 | --- | --- |
 | Distribute requests across stateless instances | [Stateless instances example](https://developers.cloudflare.com/containers/examples/stateless/index.md) |
 | Forward WebSocket connections | [WebSocket example](https://developers.cloudflare.com/containers/examples/websocket/index.md) |
 | React to lifecycle changes | [Status hooks example](https://developers.cloudflare.com/containers/examples/status-hooks/index.md) |
-| Handle shutdown and persist data across restarts | [Container lifecycle](https://developers.cloudflare.com/containers/concepts/architecture/index.md) and [Container interface](https://developers.cloudflare.com/containers/api/durable-object-container/index.md) |
-| Keep long operations active or schedule callbacks | [Activity renewal](https://developers.cloudflare.com/containers/api/durable-object-container/index.md#renewactivitytimeout) and [scheduling](https://developers.cloudflare.com/containers/api/durable-object-container/index.md#scheduling) |
+| Handle shutdown and persist data across restarts | [Container lifecycle](https://developers.cloudflare.com/containers/concepts/architecture/index.md) and [Durable Object Container API](https://developers.cloudflare.com/containers/api/durable-object-container/index.md) |
+| Keep an idle container running longer, or schedule callbacks | [Inactivity timeout](https://developers.cloudflare.com/containers/api/durable-object-container/index.md#setinactivitytimeout) and [Durable Object alarms](https://developers.cloudflare.com/durable-objects/api/alarms/index.md) |
 | Start containers on a cron schedule | [Cron container example](https://developers.cloudflare.com/containers/examples/cron/index.md) |
-| Route requests to multiple ports | [Request methods](https://developers.cloudflare.com/containers/api/durable-object-container/index.md#request-methods) and [utility functions](https://developers.cloudflare.com/containers/api/durable-object-container/index.md#utility-functions) |
+| Route requests to multiple ports | [TCP port API](https://developers.cloudflare.com/containers/api/durable-object-container/index.md#gettcpport) |
 | Access Workers bindings from the container | [Connect to Workers and bindings](https://developers.cloudflare.com/containers/configuration/workers-connections/index.md) |
 
 ## Workflows and Queues
