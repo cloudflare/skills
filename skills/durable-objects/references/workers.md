@@ -71,30 +71,7 @@ ENVIRONMENT = "production"
 
 ### Environment Interface
 
-```typescript
-// src/types.ts
-import { ChatRoom } from "./durable-objects/chat-room";
-import { UserSession } from "./durable-objects/user-session";
-
-export interface Env {
-  // Durable Objects
-  CHAT_ROOM: DurableObjectNamespace<ChatRoom>;
-  USER_SESSION: DurableObjectNamespace<UserSession>;
-
-  // KV
-  CONFIG: KVNamespace;
-
-  // R2
-  UPLOADS: R2Bucket;
-
-  // D1
-  DB: D1Database;
-
-  // Environment variables
-  ENVIRONMENT: string;
-  API_KEY: string; // From secrets
-}
-```
+Generate the `Env` interface from the Wrangler configuration with `wrangler types` instead of writing it by hand, and re-run it after adding or renaming a binding. See [TypeScript](https://developers.cloudflare.com/workers/languages/typescript/index.md).
 
 ### Export Durable Object Classes
 
@@ -303,7 +280,6 @@ wrangler deploy
 
 # Tail logs
 wrangler tail
-
-# List DOs
-wrangler d1 execute DB --command "SELECT * FROM _cf_DO"
 ```
+
+To inspect Durable Objects, use [Local Explorer](https://developers.cloudflare.com/workers/local-development/local-explorer/index.md) during local development, [Data Studio](https://developers.cloudflare.com/durable-objects/observability/data-studio/index.md) for deployed objects, or the API to [list objects in a namespace](https://developers.cloudflare.com/api/durable-objects/namespaces/objects/methods/list/index.md).
